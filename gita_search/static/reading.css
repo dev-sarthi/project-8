@@ -1,0 +1,64 @@
+:root {
+  color-scheme: light;
+  --ink: #252932;
+  --muted: #57525b;
+  --paper: #fbf8f0;
+  --surface: #fffdf8;
+  --line: #e0d7c7;
+  --accent: #763720;
+  font-family: system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.shell { width: min(100% - 40px, 980px); margin: 0 auto; }
+.masthead { border-bottom: 1px solid var(--line); }
+.top { min-height: 65px; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+.brand { color: var(--ink); font-weight: 750; font-size: 1.1rem; text-decoration: none; }
+.top a { text-underline-offset: .22em; }
+a { color: var(--accent); }
+.intro { padding: 62px 0 29px; overflow-wrap: anywhere; }
+h1 { font: 400 clamp(2.8rem, 8vw, 5.6rem)/1 Georgia, serif; letter-spacing: -.06em; margin: 0; }
+.intro p { color: var(--muted); font-size: 1.05rem; margin: 16px 0 0; line-height: 1.55; }
+.search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(145px, auto) auto auto;
+  align-items: end;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 18px;
+  border-radius: 14px;
+}
+label { display: block; margin-bottom: 6px; font-size: .84rem; font-weight: 650; }
+input, select, button {
+  min-height: 44px;
+  width: 100%;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--ink);
+  border-radius: 7px;
+  padding: 9px 11px;
+  font: inherit;
+}
+button { background: var(--accent); color: white; border-color: var(--accent); font-weight: 650; cursor: pointer; padding-inline: 18px; }
+button:hover { background: #632c19; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.suggestions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 17px 0 38px; font-size: .88rem; }
+.suggestions span { color: var(--muted); margin-right: 5px; }
+.suggestions a { border: 1px solid var(--line); border-radius: 20px; padding: 6px 10px; text-decoration: none; }
+.suggestions a:hover { background: #f3e9da; }
+.results, .notice { margin: 30px 0 45px; }
+.notice { color: var(--accent); }
+h2 { font-size: 1.05rem; }
+article { background: var(--surface); padding: 18px 22px; border: 1px solid var(--line); border-left: 4px solid #bc805a; border-radius: 10px; margin-top: 12px; }
+article h3 { color: var(--accent); font-size: .88rem; margin: 0 0 10px; }
+blockquote { margin: 0; font: 1.1rem/1.65 Georgia, serif; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 660px) {
+  .shell { width: calc(100% - 28px); }
+  .intro { padding-top: 42px; }
+  .search { grid-template-columns: minmax(0, 1fr) auto; }
+  .query, button { grid-column: 1 / -1; }
+  article { padding: 15px; }
+}

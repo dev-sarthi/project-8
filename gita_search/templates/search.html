@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ book.title }} · Passage search</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='reading.css') }}">
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell top">
+      <a class="brand" href="{{ url_for('home') }}">Passage Search</a>
+      {% if book.is_gita %}<a href="https://www.gutenberg.org/ebooks/2388">About this edition</a>{% endif %}
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <h1>{{ book.title }}</h1>
+      {% if book.is_gita %}
+        <p>Search all 18 chapters of Edwin Arnold’s English translation, <cite>The Song Celestial</cite>.</p>
+      {% else %}
+        <p>Search the extracted text and find matches by PDF page.</p>
+      {% endif %}
+    </section>
+
+    <form class="search" action="{{ url_for('home') }}" method="get">
+      <div class="query">
+        <label for="q">Question or keywords</label>
+        <input type="search" id="q" name="q" maxlength="{{ max_query }}" value="{{ question }}"
+          placeholder="{{ 'Try duty and action' if book.is_gita else 'Enter a term from your document' }}" required>
+      </div>
+      <div>
+        <label for="section">{{ 'Chapter' if book.is_gita else 'Page' }}</label>
+        <select id="section" name="section">
+          <option value="">All {{ 'chapters' if book.is_gita else 'pages' }}</option>
+          {% for item in book.sections %}
+            <option value="{{ item.number }}"{% if section == item.number|string %} selected{% endif %}>{{ item.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="limit">Passages</label>
+        <select id="limit" name="limit">
+          {% for number in limits %}
+            <option value="{{ number }}"{% if limit == number|string %} selected{% endif %}>{{ number }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button>Search</button>
+    </form>
+
+    {% if book.is_gita and not question and not error %}
+      <nav class="suggestions" aria-label="Suggested searches">
+        <span>Try a topic</span>
+        {% for topic in suggestions %}
+          <a href="{{ url_for('home', q=topic) }}">{{ topic }}</a>
+        {% endfor %}
+      </nav>
+    {% endif %}
+
+    {% if error %}
+      <p class="notice" role="alert">{{ error }}</p>
+    {% elif question %}
+      <section class="results" aria-label="Search results">
+        <h2>{{ matches|length }} {{ 'passage' if matches|length == 1 else 'passages' }} found</h2>
+        {% for match in matches %}
+          <article>
+            <h3>{{ match.passage.label }}</h3>
+            <blockquote>{{ match.passage.text }}</blockquote>
+          </article>
+        {% else %}
+          <p>Try a different word from the text or search across all {{ 'chapters' if book.is_gita else 'pages' }}.</p>
+        {% endfor %}
+      </section>
+    {% endif %}
+  </main>
+</body>
+</html>
